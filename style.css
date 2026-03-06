@@ -1,0 +1,81 @@
+:root { 
+    --cyber-grid-color: #f2f2f2; 
+}
+
+body { 
+    font-family: 'Inter', sans-serif; 
+    margin: 0;
+    padding: 0;
+}
+
+.cyber-grid {
+    background-image: 
+        linear-gradient(var(--cyber-grid-color) 1px, transparent 1px), 
+        linear-gradient(90deg, var(--cyber-grid-color) 1px, transparent 1px);
+    background-size: 45px 45px;
+    background-position: center center;
+    background-attachment: fixed;
+    min-height: 100vh;
+    width: 100%;
+}
+
+.mono { font-family: 'JetBrains Mono', monospace; }
+
+.glass { background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(8px); }
+
+/* CURSOR FINO */
+.cursor-thin::after {
+    content: "";
+    display: inline-block;
+    width: 2px;
+    height: 0.8em;
+    background-color: #000;
+    margin-left: 8px;
+    vertical-align: middle;
+    animation: blink 1s step-end infinite;
+}
+
+@keyframes blink { 50% { opacity: 0; } }
+
+/* CARD DOS PROJETOS */
+.project-card {
+    background: white;
+    border: 1px solid #e5e5e5;
+    transition: all 0.4s ease;
+}
+
+.project-card:hover {
+    border-color: #000;
+    box-shadow: 10px 10px 0px var(--cyber-grid-color);
+}
+
+#progress-bar {
+    position: fixed; top: 0; left: 0; height: 3px;
+    background: #000; z-index: 100; width: 0%;
+    transition: width 0.1s;
+}
+
+.modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    z-index: 9999;
+    justify-content: center;
+    align-items: center;
+    cursor: zoom-out;
+}
+
+.modal-img {
+    max-width: 90%;
+    max-height: 90%;
+    border-radius: 4px;
+    box-shadow: 0 0 30px rgba(0,0,0,0.5);
+    transform: scale(0.9);
+    transition: transform 0.3s ease;
+}
+
+.modal-overlay.active .modal-img {
+    transform: scale(1);
+}

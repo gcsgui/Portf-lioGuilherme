@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>G. Cardoso | Data Solutions</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700&family=JetBrains+Mono&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/scrollreveal"></script>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .mono { font-family: 'JetBrains Mono', monospace; }
+        .cursor-thin {
+            display: inline-block;
+            width: 2px;
+            height: 1em;
+            background-color: black;
+            margin-left: 4px;
+            animation: blink 1s infinite;
+        }
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+        .glass { background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(10px); }
+    </style>
+</head>
+<body class="bg-white">
+    <div class="cyber-grid">
+        <div id="progress-bar"></div>
+
+        <header class="sticky top-0 z-50 border-b border-gray-200 glass">
+            <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+                <div class="flex items-center gap-8">
+                    <div class="mono text-sm font-bold tracking-tighter uppercase">
+                        Guilherme Cardoso. <span class="text-gray-400 font-normal"></span>
+                    </div>
+                    
+                    <nav class="hidden md:flex items-center gap-6 border-l border-gray-200 pl-8 font-bold">
+                        <a href="https://linkedin.com/in/guilherme-cardoso99" target="_blank" class="mono text-[10px] uppercase hover:text-blue-600 transition-colors">
+                            [LinkedIn]
+                        </a>
+                        <a href="mailto:guilherme.cardoso.data@outlook.com" class="mono text-[10px] uppercase hover:text-red-500 transition-colors">
+                            [Email]
+                        </a>
+                    </nav>
+                </div>
+                
+                <div class="flex items-center gap-4">
+                    <a href="assets/CV_Guilherme_Cardoso.pdf" download id="cv-download" class="mono text-[10px] font-bold border border-black px-3 py-2 hover:bg-black hover:text-white transition-all uppercase flex items-center gap-2">
+                        <span class="animate-pulse">↓</span> <span id="cv-text">Download_CV</span>
+                    </a>
+
+                    <div class="flex gap-1 mono text-[9px] font-bold border border-black/10 p-1 bg-white">
+                        <button onclick="setLanguage('pt')" id="btn-pt" class="px-2 py-1 transition-all">PT</button>
+                        <button onclick="setLanguage('en')" id="btn-en" class="px-2 py-1 transition-all">EN</button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="max-w-6xl mx-auto px-6 pt-24 pb-20">
+            <section class="mb-32 reveal">
+                <h1 class="text-5xl md:text-5xl font-bold tracking-tighter mb-8 uppercase italic leading-none">
+                    <span id="typewriter"></span><span class="cursor-thin"></span>
+                </h1>
+                
+                <div class="grid md:grid-cols-2 gap-12 border-t border-black pt-8">
+                    <div>
+                        <p class="mono text-xs text-gray-400 mb-4 font-bold">// CORE_CAPABILITIES</p>
+                        <p class="text-xl text-gray-800 leading-tight" id="hero-desc">
+                            </p>
+                    </div>
+                    <div class="flex flex-wrap gap-3 content-start">
+                        <span class="px-4 py-1 bg-white border border-gray-200 mono text-[14px] font-bold uppercase hover:bg-black hover:text-white transition-all cursor-default">Power BI</span>
+                        <span class="px-4 py-1 bg-white border border-gray-200 mono text-[14px] font-bold uppercase hover:bg-black hover:text-white transition-all cursor-default">Quicksight</span>
+                        <span class="px-4 py-1 bg-white border border-gray-200 mono text-[14px] font-bold uppercase hover:bg-black hover:text-white transition-all cursor-default">Python</span>
+                        <span class="px-4 py-1 bg-white border border-gray-200 mono text-[14px] font-bold uppercase hover:bg-black hover:text-white transition-all cursor-default">PySpark</span>
+                        <span class="px-4 py-1 bg-white border border-gray-200 mono text-[14px] font-bold uppercase hover:bg-black hover:text-white transition-all cursor-default">AWS</span>
+                        <span class="px-4 py-1 bg-white border border-gray-200 mono text-[14px] font-bold uppercase hover:bg-black hover:text-white transition-all cursor-default">Databricks</span>
+                        <span class="px-4 py-1 bg-white border border-gray-200 mono text-[14px] font-bold uppercase hover:bg-black hover:text-white transition-all cursor-default">dbt</span>
+                        <span class="px-4 py-1 bg-white border border-gray-200 mono text-[14px] font-bold uppercase hover:bg-black hover:text-white transition-all cursor-default">Prefect</span>
+                        <span class="px-4 py-1 bg-white border border-gray-200 mono text-[14px] font-bold uppercase hover:bg-black hover:text-white transition-all cursor-default">Git</span>
+                    </div>
+                </div>
+            </section>
+
+            <section id="projects" class="mb-32">
+                <div class="flex justify-between items-end mb-12">
+                    <h3 class="mono text-xs font-bold text-gray-400 uppercase tracking-[0.3em]" id="title-projects">
+                        // Selected_Projects
+                    </h3>
+                </div>
+                <div class="grid md:grid-cols-2 gap-x-8 gap-y-12" id="projects-container">
+                    </div>
+            </section>
+        </main>
+
+        <footer class="border-t border-gray-200 py-12 glass">
+            <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
+                <p class="text-gray-400 mono text-[10px] uppercase tracking-widest text-center md:text-left">
+                © 2026 Guilherme Cardoso
+                </p>
+                <div class="flex gap-6 mono text-[10px] font-bold uppercase">
+                    <a href="https://linkedin.com/in/guilherme-cardoso99" target="_blank" class="hover:underline">LinkedIn</a>
+                    <a href="mailto:guilherme.cardoso.data@outlook.com" class="hover:underline">Email</a>
+                </div>
+            </div>
+        </footer>
+</div>
+    <div id="modal-overlay" class="modal-overlay" onclick="closeModal()">
+    <img id="modal-img" src="" alt="Expanded Image" class="modal-img">
+</div>
+    <script src="script.js"></script>
+</body>
+</html>
